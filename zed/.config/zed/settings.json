@@ -23,7 +23,7 @@
   "cursor_blink": false,
   "vim_mode": true,
   "buffer_font_size": 16.0,
-  "buffer_font_family": "Maple Mono NF",
+  "buffer_font_family": "JetBrains Mono SS19",
   "ui_font_size": 16,
   "relative_line_numbers": "enabled",
   "buffer_font_features": {
