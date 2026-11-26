@@ -1,4 +1,7 @@
 {
+  "env": {
+    "ENABLE_LSP_TOOL": "1"
+  },
   "attribution": {
     "commit": "",
     "pr": "",
@@ -118,7 +121,5 @@
     "enabled": true,
     "mode": "hold"
   },
-  "theme": "custom:github-plus-dark",
-  "voiceEnabled": true,
-  "ENABLE_LSP_TOOL": true
+  "theme": "custom:github-plus-dark"
 }

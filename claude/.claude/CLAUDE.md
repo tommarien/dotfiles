@@ -17,7 +17,6 @@
 ## Testing & Correctness
 - Never edit tests to make them pass — fix the source. Not done until tests are green.
 - TDD: pin current behaviour with a test, add failing tests for new behaviour, then implement. Modify existing test files unless asked otherwise.
-- Mocks: use `vi.mocked`, not `let`-assigned mock variables.
 - After a config/script change, state whether it was tested. Test via Bash when possible; otherwise give a one-line verify command.
 
 ## Code Comprehension
@@ -36,7 +35,7 @@
 ## Delegation
 - Delegate research, multi-file search, and large-output tasks to subagents; fan out independent calls in parallel.
 - Read-only, mechanical work (sweeps, tracing, triage, summaries, lookups, bulk fan-out) goes to the `scout` agent; keep synthesis and decisions in the main context.
-- Other agent types only when the subagent must reason, plan, review, or edit. If unsure, start with `scout`; escalate only if the report is thin or wrong.
+- Other agent types only when the subagent must reason, plan, review, or edit. If unsure, start with `scout`; escalate to `analyst` (read-only, Sonnet) only if the report is thin or the question is "why/how".
 - Verify agent reports against code (they hallucinate line numbers, APIs, semantics); main context edits.
 
 ## Working Style
