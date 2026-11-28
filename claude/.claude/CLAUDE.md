@@ -55,6 +55,7 @@
 - Standard flow: review the diff, run build + tests, commit. MR description only when asked (`/mr-desc`, copied with `pbcopy`).
 - Never overwrite the MR template: read it, fill a copy, pipe to `pbcopy`.
 - MR/Jira/notes: high-level (problem, goal, key pointers); no implementation steps.
+- After a commit or MR description on a ticket branch, suggest `/wrap` in one line.
 
 ## Shell / Tooling
 - macOS/zsh. direnv: source `.envrc`.
@@ -69,5 +70,5 @@
 - fff can't index the vault — use `Bash find` + `Read` for discovery/search, **Read/Write/Edit** for file access.
 - Subfolders: `user`, `feedback`, `project`, `reference`.
 - After reading the index, use `Bash find` + `Read` for deeper search when a topic/project/person is mentioned.
-- Save new facts as `.md` files in the appropriate subfolder. Memory instructions live in ZenNotes; MEMORY.md is only a pointer — never write memory content into the auto-memory dir itself.
+- Save new facts as `.md` files in the appropriate subfolder.
 - Each note: frontmatter with `name`, `description`, `metadata.type`; feedback/project notes lead with the rule/fact, then **Why:** and **How to apply:** lines.

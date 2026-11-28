@@ -26,7 +26,7 @@
       "Bash(go vet ./...)",
       "Bash(gofmt -l .)",
       "Bash(pm2 ls)",
-      "mcp__claude_ai_Atlassian__getJiraIssue",
+      "mcp__claude_ai_Atlassian_MCP__getJiraIssue",
       "mcp__nvim__get_targets",
       "mcp__nvim__connect"
     ],
@@ -120,6 +120,11 @@
   "voice": {
     "enabled": true,
     "mode": "hold"
+  },
+  "autoMemoryEnabled": false,
+  "skillOverrides": {
+    "code-review": "off",
+    "loop": "off"
   },
   "theme": "custom:github-plus-dark"
 }
