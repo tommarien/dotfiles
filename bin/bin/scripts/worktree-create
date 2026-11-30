@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+source $HOME/.zshcommon
+
+[[ -n $REX_BLOCK ]] && printf '\e]7501;state=working\e\\'
+git gtr new "$1" --yes && cd "$(git gtr go "$1")"
+[[ -n $REX_BLOCK ]] && printf '\e]7501;state=done\e\\'
+exec "$SHELL"
