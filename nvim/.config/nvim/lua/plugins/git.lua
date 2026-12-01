@@ -61,6 +61,16 @@ return {
         "esmuellert/codediff.nvim",
         event = "VeryLazy",
         enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= 'true',
+        init = function()
+            vim.api.nvim_create_autocmd("User", {
+                pattern = "CodeDiffOpen",
+                callback = function() require("render-markdown").disable() end,
+            })
+            vim.api.nvim_create_autocmd("User", {
+                pattern = "CodeDiffClose",
+                callback = function() require("render-markdown").enable() end,
+            })
+        end,
         opts = {
             explorer = {
                 view_mode = "tree",
