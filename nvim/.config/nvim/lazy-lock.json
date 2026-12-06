@@ -39,9 +39,9 @@
   "nvim-dap-virtual-text": { "branch": "master", "commit": "fbdb48c2ed45f4a8293d0d483f7730d24467ccb6" },
   "nvim-highlight-colors": { "branch": "main", "commit": "e4c7af0211866162d999ce0bdd6a029302e19139" },
   "nvim-lspconfig": { "branch": "master", "commit": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731" },
-  "nvim-mcp": { "branch": "main", "commit": "e4d97a95c4a57f778abbfafb01eb000683046e92" },
+  "nvim-mcp": { "branch": "main", "commit": "0bec7dc6e1facee6dafc14b17b4a66ae12630f97" },
   "nvim-surround": { "branch": "main", "commit": "1098d7b3c34adcfa7feb3289ee434529abd4afd1" },
-  "nvim-treesitter": { "branch": "main", "commit": "d3b72927d068ca6d30a7e2abf2eea660a14414a9" },
+  "nvim-treesitter": { "branch": "main", "commit": "5cd21b87616e532f40c0dea11ec35b42e3301d17" },
   "nvim-treesitter-context": { "branch": "master", "commit": "67f432e59ebddc2a65535b81750cb68e73d11e01" },
   "nvim-treesitter-textobjects": { "branch": "main", "commit": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187" },
   "nvim-ts-context-commentstring": { "branch": "main", "commit": "6141a40173c6efa98242dc951ed4b6f892c97027" },
@@ -51,7 +51,7 @@
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "quicker.nvim": { "branch": "master", "commit": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
-  "schemastore.nvim": { "branch": "main", "commit": "2f2e148685edd0ad9045b652ae0ce6a94bc94a4a" },
+  "schemastore.nvim": { "branch": "main", "commit": "49f52cae39778aac063ed42de79e0bf19666efef" },
   "sidekick-rex.nvim": { "branch": "main", "commit": "8f201ed47478a58a53cec1dede135dceb9e982de" },
   "sidekick.nvim": { "branch": "main", "commit": "3d80a47e6375f6d647c9695d3afea6fa1b3275df" },
   "smart-splits-backend-rex": { "branch": "master", "commit": "13950be0566162a54d8e5225dadf6de2399e2ea4" },
@@ -65,6 +65,6 @@
   "vim-abolish": { "branch": "master", "commit": "dcbfe065297d31823561ba787f51056c147aa682" },
   "vim-fugitive": { "branch": "master", "commit": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0" },
   "vim-sleuth": { "branch": "master", "commit": "be69bff86754b1aa5adcbb527d7fcd1635a84080" },
-  "vim-test": { "branch": "master", "commit": "a18a216a37abc894937fb0782299b39b8ef99272" },
+  "vim-test": { "branch": "master", "commit": "7cedbe013261eafb3cbb0c80a3bede1b27e7311e" },
   "which-key.nvim": { "branch": "main", "commit": "fcbf4eea17cb299c02557d576f0d568878e354a4" }
 }

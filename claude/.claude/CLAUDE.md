@@ -13,6 +13,7 @@
 - Asked to summarize/explain a document: give the gist first, critique only if asked.
 - Asked to write a note or doc: just write it — don't use AskUserQuestion/ExitPlanMode to confirm structure first.
 - Trust the user's stated version/fact claims about tools and languages; if you disagree, verify (e.g. web search) before pushing back.
+- Explain plans and designs with a short code or pseudocode block or a `file:line` pointer, not paragraphs. Show contracts as a TypeScript interface. Pseudocode needn't compile.
 
 ## Testing & Correctness
 - Never edit tests to make them pass — fix the source. Not done until tests are green.

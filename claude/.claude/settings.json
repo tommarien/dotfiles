@@ -38,6 +38,7 @@
       "Bash(git push *)"
     ]
   },
+  "model": "sonnet",
   "skillOverrides": {
     "code-review": "off",
     "loop": "off"
@@ -125,6 +126,5 @@
     "mode": "hold"
   },
   "autoMemoryEnabled": false,
-  "theme": "custom:github-plus-dark",
-  "model": "sonnet"
+  "theme": "custom:github-plus-dark"
 }
