@@ -123,6 +123,15 @@ return {
         end
     },
     {
+        'jinh0/eyeliner.nvim',
+        event = 'VeryLazy',
+        enabled = not vim.g.vscode,
+        opts = {
+            highlight_on_key = true,
+            dim = true,
+        }
+    },
+    {
         'stevearc/conform.nvim',
         event = 'VeryLazy',
         enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= 'true',
@@ -365,15 +374,14 @@ return {
         },
     },
     {
-        'folke/flash.nvim',
-        event = 'VeryLazy',
-        ---@type Flash.Config
+        'https://codeberg.org/yorickpeterse/nvim-jump',
         opts = {},
+        lazy = false,
         keys = {
-            { '<leader>s', mode = { 'n', 'x', 'o' }, function() require('flash').jump() end,   desc = 'Flash' },
-            { 'r',         mode = 'o',               function() require('flash').remote() end, desc = 'Remote Flash' },
-            -- { 'R',     mode = { 'o', 'x' },      function() require('flash').treesitter_search() end, desc = 'Treesitter Search' },
-            -- { '<c-s>', mode = { 'c' },           function() require('flash').toggle() end,            desc = 'Toggle Flash Search' },
+            { '<leader>s', mode = { 'n', 'x', 'o' }, function() require('jump').start() end, desc = 'Flash' },
         },
-    },
+        config = function()
+            require('jump').setup()
+        end
+    }
 }
