@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fff": {
+      "command": "/Users/tommar/.local/bin/fff-mcp",
+      "args": ["--no-update-check", "/Users/tommar/dotfiles"]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "./hooks/rex-status.sh working"
+      }
+    ],
+    "stop": [
+      {
+        "command": "./hooks/rex-status.sh done"
+      }
+    ]
+  }
+}
