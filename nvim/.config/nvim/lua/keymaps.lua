@@ -2,11 +2,12 @@ local utils = require('utils')
 
 -- Remove search highlighting
 vim.keymap.set({ 'n', 'v', 'i' }, '<Esc>', function()
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace 'nvim.multicursor', 0, -1)
     if vim.v.hlsearch == 1 then
         vim.cmd 'nohlsearch | redraw!'
     end
     return '<Esc>'
-end, { desc = 'Remove search highlighting', expr = true, silent = true })
+end, { desc = 'Remove search highlighting and multicursors', expr = true, silent = true })
 
 if not vim.g.vscode then
     -- Exit terminal mode
