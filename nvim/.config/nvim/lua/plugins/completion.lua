@@ -140,7 +140,7 @@ return {
                     end,
                 },
                 mapping = cmp.mapping.preset.insert({
-                    ['<C-n'] = cmp.mapping.select_next_item(),
+                    ['<C-n>'] = cmp.mapping.select_next_item(),
                     ['<C-p>'] = cmp.mapping.select_prev_item(),
                     ['<C-b>'] = cmp.mapping.scroll_docs(-4),
                     ['<C-f>'] = cmp.mapping.scroll_docs(4),
@@ -179,11 +179,11 @@ return {
                 }),
                 -- Installed sources
                 sources = cmp.config.sources({
-                    { name = 'luasnip',  keyword_lenght = 2, },
-                    { name = 'nvim_lsp', keyword_lenght = 2, max_item_count = 20 },
+                    { name = 'luasnip',  keyword_length = 2, },
+                    { name = 'nvim_lsp', keyword_length = 2, max_item_count = 20 },
                     { name = "path", },
                 }, {
-                    { name = "buffer", keyword_lenght = 4 },
+                    { name = "buffer", keyword_length = 4 },
                 }),
             })
 
