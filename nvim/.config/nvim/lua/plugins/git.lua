@@ -77,7 +77,7 @@ return {
             },
             keymaps = {
                 view = {
-                    quit = { "q", "<Esc>" },
+                    quit = { "<Esc>" },
                     next_file = "<Tab>",
                     prev_file = "<S-Tab>",
                 },

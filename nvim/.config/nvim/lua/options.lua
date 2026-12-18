@@ -63,6 +63,9 @@ o.foldlevel = 99
 -- completion
 o.pumheight = 12
 
+-- Fuzzy match command line completion (:CD -> :CodeDiff)
+vim.opt.wildoptions:append("fuzzy")
+
 -- winborder (definition and signature_help)
 vim.o.winborder = 'rounded'
 
