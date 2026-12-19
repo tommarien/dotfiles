@@ -5,7 +5,7 @@ local function send_and_focus(opts)
         local state = require('sidekick.cli.state').get({ attached = true })[1]
         local block = state and state.session.rex_block_id
         if block then
-            vim.system({ 'rex', '-s', vim.env.REX_SESSION, 'focus', block })
+            vim.system({ 'rex', 'focus', block })
         end
     end, 50)
 end
@@ -20,18 +20,19 @@ return {
     {
         'folke/sidekick.nvim',
         dependencies = {
-            "tommarien/sidekick-rex.nvim",
+            'willian/sidekick-rex.nvim',
         },
         config = function(_, opts)
-            require("sidekick-rex").setup()
-            require("sidekick").setup(opts)
+            require('sidekick-rex').setup()
+            require('sidekick').setup(opts)
+
             -- sidekick doesn't focus external (rex) panes, so do it on attach
             vim.api.nvim_create_autocmd('User', {
                 pattern = 'SidekickCliAttach',
                 callback = function(ev)
                     local block = (ev.data.id or ''):match('^rex (.+)$')
                     if block then
-                        vim.system({ 'rex', '-s', vim.env.REX_SESSION, 'focus', block })
+                        vim.system({ 'rex', 'focus', block })
                     end
                 end,
             })
@@ -48,8 +49,8 @@ return {
                 },
                 mux = {
                     enabled = true,
-                    backend = vim.env.REX_SESSION and "rex" or "tmux",
-                    create = "split",
+                    backend = vim.env.REX_BLOCK and not vim.env.TMUX and 'rex' or 'tmux',
+                    create = 'split',
                     split = { size = 0.3 },
                 },
             },
