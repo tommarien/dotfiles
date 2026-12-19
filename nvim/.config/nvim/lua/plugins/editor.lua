@@ -2,6 +2,9 @@ return {
     {
         'tpope/vim-sleuth',
         enabled = not vim.g.vscode,
+        init = function()
+            vim.g.sleuth_go_defaults = 'ts=4'
+        end,
     },
     {
         'windwp/nvim-autopairs',
