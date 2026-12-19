@@ -1,7 +1,6 @@
 return {
     {
         'tpope/vim-sleuth',
-        enabled = not vim.g.vscode,
         init = function()
             vim.g.sleuth_go_defaults = 'ts=4'
         end,
@@ -128,7 +127,6 @@ return {
     {
         'jinh0/eyeliner.nvim',
         event = 'VeryLazy',
-        enabled = not vim.g.vscode,
         opts = {
             highlight_on_key = true,
             dim = true,
@@ -137,7 +135,6 @@ return {
     {
         'stevearc/conform.nvim',
         event = 'VeryLazy',
-        enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= 'true',
         cmd = { 'ConformInfo' },
         keys = {
             {
@@ -214,7 +211,6 @@ return {
     {
         'folke/snacks.nvim',
         priority = 1000,
-        enabled = not vim.g.vscode,
         lazy = false,
         ---@type snacks.Config
         opts = {
@@ -247,7 +243,6 @@ return {
     },
     {
         'stevearc/aerial.nvim',
-        enabled = not vim.g.vscode,
         keys = {
             { '<leader>o', vim.cmd.AerialToggle, desc = 'AerialToggle' },
         },
@@ -295,7 +290,6 @@ return {
                 backend = 'smart-splits-backend-rex',
             },
         },
-        enabled = not vim.g.vscode,
         lazy = false,
         keys = {
             { '<c-h>',  function() require('smart-splits').move_cursor_left() end },
@@ -311,7 +305,6 @@ return {
     },
     {
         'ThePrimeagen/harpoon',
-        enabled = not vim.g.vscode,
         keys = {
             { '<leader>ha', function() require("harpoon.mark").add_file() end,        desc = 'Add mark' },
             { '<leader>hs', function() require("harpoon.ui").toggle_quick_menu() end, desc = 'Show marks' },
@@ -324,7 +317,6 @@ return {
     },
     {
         'vuki656/package-info.nvim',
-        enabled = not vim.g.vscode,
         event = { 'BufRead package.json' },
         dependencies = 'MunifTanjim/nui.nvim',
         opts = {

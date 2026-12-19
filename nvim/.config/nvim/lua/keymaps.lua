@@ -9,29 +9,12 @@ vim.keymap.set({ 'n', 'v', 'i' }, '<Esc>', function()
     return '<Esc>'
 end, { desc = 'Remove search highlighting and multicursors', expr = true, silent = true })
 
-if not vim.g.vscode then
-    -- Exit terminal mode
-    utils.map('t', '<Esc>', '<C-\\><C-N>', { desc = "Exit Terminal mode", silent = true })
-end
+-- Exit terminal mode
+utils.map('t', '<Esc>', '<C-\\><C-N>', { desc = "Exit Terminal mode", silent = true })
 
 -- Splits
-if vim.g.vscode then
-    utils.map(
-        'n',
-        '<leader>|',
-        function() require('vscode').action('workbench.action.splitEditorRight') end,
-        { desc = 'Vertical split', silent = true }
-    )
-    utils.map(
-        'n',
-        '<leader>-',
-        function() require('vscode').action('workbench.action.splitEditorDown') end,
-        { desc = 'Horizontal split', silent = true }
-    )
-else
-    utils.map('n', '<leader>|', ':vsplit<CR>', { desc = 'Vertical split', silent = true })
-    utils.map('n', '<leader>-', ':split<CR>', { desc = 'Horizontal split', silent = true })
-end
+utils.map('n', '<leader>|', ':vsplit<CR>', { desc = 'Vertical split', silent = true })
+utils.map('n', '<leader>-', ':split<CR>', { desc = 'Horizontal split', silent = true })
 
 -- Better scrolling
 utils.map('n', "<C-u>", "<C-u>zz")
@@ -61,21 +44,6 @@ utils.map('n', 'gp', '`[v`]', { desc = 'Select last paste' })
 
 -- Black hole register (yanky replaces this)
 -- utils.map('x', '<leader>p', [["_dP]])
-
-if vim.g.vscode then
-    -- Pane handling
-    utils.map('n', '<C-h>', function() require('vscode').action('workbench.action.focusLeftGroup') end)
-    utils.map('n', '<C-l>', function() require('vscode').action('workbench.action.focusRightGroup') end)
-    utils.map('n', '<C-k>', function() require('vscode').action('workbench.action.focusBelowGroup') end)
-    utils.map('n', '<C-j>', function() require('vscode').action('workbench.action.focusAboveGroup') end)
-
-    --Find
-    utils.map('n', '<leader>ff', function() require('vscode').action('workbench.action.quickOpen') end)
-    utils.map('n', '<leader>fg', function() require('vscode').action('workbench.action.quickOpen') end)
-
-    --Lsp
-    utils.map('n', '<leader>rn', function() require('vscode').action('editor.action.rename') end)
-end
 
 -- Build in undotree
 vim.cmd("packadd nvim.undotree")

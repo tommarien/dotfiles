@@ -14,7 +14,6 @@ return {
     {
         'linw1995/nvim-mcp',
         build = 'cargo install --path .',
-        enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= 'true',
         opts = {},
     },
     {

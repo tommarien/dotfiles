@@ -2,7 +2,6 @@ return {
     {
         "tpope/vim-fugitive",
         opt = true,
-        enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= 'true',
         cmd = {
             "G", "Git", "Gdiffsplit", "Gvdiffsplit", "Gedit", "Gsplit",
             "Gread", "Gwrite", "Ggrep", "Glgrep", "Gmove",
@@ -12,7 +11,6 @@ return {
     {
         'lewis6991/gitsigns.nvim',
         event = { 'BufReadPre', 'BufNewFile' },
-        enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= 'true',
         version = '*',
         opts = {
             signs = {
@@ -60,7 +58,6 @@ return {
     {
         "esmuellert/codediff.nvim",
         event = "VeryLazy",
-        enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= 'true',
         init = function()
             vim.api.nvim_create_autocmd("User", {
                 pattern = "CodeDiffOpen",
