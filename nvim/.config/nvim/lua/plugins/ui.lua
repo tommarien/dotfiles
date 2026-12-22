@@ -155,6 +155,7 @@ return {
                 { '<leader>ff', function() require('fff').find_files() end,                                    desc = '[F]ind [F]iles' },
                 { '<leader>fg', function() Snacks.picker.git_files() end,                                      desc = '[F]ind [G]it files' },
                 { '<leader>fh', function() Snacks.picker.help() end,                                           desc = '[F]ind [H]elp' },
+                { '<leader>fk', function() Snacks.picker.keymaps() end,                                        desc = '[F]ind [K]eys' },
                 { '<leader>fr', function() Snacks.picker.recent({ filter = { cwd = true } }) end,              desc = '[F]ind [R]ecent files' },
                 { '<leader>fs', function() require('fff').live_grep() end,                                     desc = 'Search string' },
                 { '<leader>fS', function() Snacks.picker.grep() end,                                           desc = 'Search string' },

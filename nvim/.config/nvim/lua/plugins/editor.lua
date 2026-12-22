@@ -3,6 +3,7 @@ return {
         'tpope/vim-sleuth',
         init = function()
             vim.g.sleuth_go_defaults = 'ts=4'
+            vim.g.sleuth_make_defaults = 'ts=4'
         end,
     },
     {
@@ -335,6 +336,7 @@ return {
                 prompt_position = 'top',
             },
             hl = {
+                normal = 'NormalFloat',
                 matched = 'SnacksPickerMatch',
                 grep_match = 'SnacksPickerMatch',
             },
@@ -373,7 +375,7 @@ return {
         opts = {},
         lazy = false,
         keys = {
-            { '<leader>s', mode = { 'n', 'x', 'o' }, function() require('jump').start() end, desc = 'Flash' },
+            { '<leader>s', mode = { 'n', 'x', 'o' }, function() require('jump').start() end, desc = 'Jump' },
         },
         config = function()
             require('jump').setup()
