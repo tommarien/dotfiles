@@ -122,7 +122,9 @@ return {
 
             require('mason-lspconfig').setup({
                 -- install all necessary language servers
-                ensure_installed = vim.tbl_keys(servers),
+                ensure_installed = vim.tbl_filter(function(name)
+                    return name ~= 'rust_analyzer' -- runs via rustup, not Mason
+                end, vim.tbl_keys(servers)),
             })
 
             require('mason-tool-installer').setup({

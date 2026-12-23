@@ -158,14 +158,11 @@ return {
                 { '<leader>fk', function() Snacks.picker.keymaps() end,                                        desc = '[F]ind [K]eys' },
                 { '<leader>fr', function() Snacks.picker.recent({ filter = { cwd = true } }) end,              desc = '[F]ind [R]ecent files' },
                 { '<leader>fs', function() require('fff').live_grep() end,                                     desc = 'Search string' },
-                { '<leader>fS', function() Snacks.picker.grep() end,                                           desc = 'Search string' },
                 { '<leader>fw', function() require('fff').live_grep({ query = vim.fn.expand('<cword>') }) end, desc = 'Search word under cursor' },
                 { '<leader>fS', function() Snacks.picker.lsp_workspace_symbols() end,                          desc = 'Search symbol' },
 
                 -- harpoon
                 { '<leader>h',  group = 'Harpoon' },
-                { '[h',         function() require('harpoon.ui').nav_prev() end,                               desc = 'Previous harpoon mark' },
-                { ']h',         function() require('harpoon.ui').nav_next() end,                               desc = 'Next harpoon mark' },
 
                 -- packages
                 { '<leader>p',  group = 'Packages' },
