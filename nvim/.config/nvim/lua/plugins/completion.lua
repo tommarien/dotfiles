@@ -27,22 +27,17 @@ return {
         dependencies = { -- These are optional
             'nvim-treesitter/nvim-treesitter',
             'L3MON4D3/LuaSnip',
-            'hrsh7th/nvim-cmp'
         },
         opt = true,              -- Set this to true if the plugin is optional
         event = 'InsertCharPre', -- Set the event to 'InsertCharPre' for better compatibility
         priority = 1000,
     },
     {
-        'hrsh7th/nvim-cmp',
-        event = 'InsertEnter',
+        'saghen/blink.cmp',
+        version = '1.*',
+        event = { 'InsertEnter', 'CmdlineEnter' },
         dependencies = {
-            'onsails/lspkind.nvim',
-            'hrsh7th/cmp-nvim-lsp',
-            'hrsh7th/cmp-buffer',
-            'hrsh7th/cmp-path',
-            'hrsh7th/cmp-cmdline',
-            'saadparwaiz1/cmp_luasnip',
+            'xzbdmw/colorful-menu.nvim',
             {
                 'L3MON4D3/LuaSnip',
                 dependencies = {
@@ -53,137 +48,73 @@ return {
                     require('luasnip.loaders.from_vscode').lazy_load()
                 end
             },
-            'xzbdmw/colorful-menu.nvim',
-            'windwp/nvim-autopairs',
         },
-        config = function()
-            local cmp = require 'cmp'
-            local cmp_autopairs = require('nvim-autopairs.completion.cmp')
-            local luasnip = require 'luasnip'
-
-            -- Autopairs
-            cmp.event:on('confirm_done', cmp_autopairs.on_confirm_done())
-
-            -- Disable complete on Agentic
-            cmp.setup.filetype('AgenticInput', {
-                sources = {}
-            })
-
-            cmp.setup({
-                formatting = {
-                    fields = { "kind", "abbr", "menu" },
-
-                    format = function(entry, vim_item)
-                        local kind = require("lspkind").cmp_format({
-                            mode = "symbol_text",
-                        })(entry, vim.deepcopy(vim_item))
-                        local highlights_info = require("colorful-menu").cmp_highlights(entry)
-
-                        -- highlight_info is nil means we are missing the ts parser, it's
-                        -- better to fallback to use default `vim_item.abbr`. What this plugin
-                        -- offers is two fields: `vim_item.abbr_hl_group` and `vim_item.abbr`.
-                        if highlights_info ~= nil then
-                            vim_item.abbr_hl_group = highlights_info.highlights
-                            vim_item.abbr = highlights_info.text
+        ---@module 'blink.cmp'
+        ---@type blink.cmp.Config
+        opts = {
+            enabled = function()
+                -- Disable complete on Agentic
+                return vim.bo.filetype ~= 'AgenticInput'
+            end,
+            keymap = {
+                preset = 'none',
+                ['<C-n>'] = { 'select_next', 'fallback' },
+                ['<C-p>'] = { 'select_prev', 'fallback' },
+                ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
+                ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
+                ['<C-x><C-o>'] = { 'show', 'show_documentation', 'hide_documentation' },
+                ['<C-y>'] = { 'select_and_accept' },
+                ['<C-e>'] = { 'cancel', 'fallback' },
+                ['<CR>'] = { 'accept', 'fallback' },
+                ['<C-k>'] = { 'snippet_forward', 'fallback' },
+                ['<C-j>'] = { 'snippet_backward', 'fallback' },
+                ['<Tab>'] = {
+                    'select_next',
+                    'snippet_forward',
+                    function(cmp)
+                        local col = vim.fn.col('.') - 0
+                        -- only after a word char, so Tab after ( ) etc. reaches tabout
+                        if col > 0 and vim.fn.getline('.'):sub(col, col):match('[%w_]') then
+                            return cmp.show()
                         end
-                        local strings = vim.split(kind.kind, "%s", { trimempty = true })
-                        vim_item.kind = " " .. (strings[1] or "") .. " "
-                        vim_item.menu = ""
-
-                        return vim_item
                     end,
+                    'fallback',
                 },
-                window = {
-                    completion = {
-                        border = vim.o.winborder,
-                        scrollbar = false,
-                        winhighlight = 'Normal:NormalFloat,FloatBorder:FloatBorder,CursorLine:Visual,Search:None',
+                ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
+            },
+            completion = {
+                -- like nvim-cmp: nothing preselected, selecting inserts the item
+                list = { selection = { preselect = false, auto_insert = true } },
+                menu = {
+                    scrollbar = false,
+                    draw = {
+                        columns = { { 'kind_icon' }, { 'label', gap = 1 } },
+                        components = {
+                            label = {
+                                text = function(ctx)
+                                    return require('colorful-menu').blink_components_text(ctx)
+                                end,
+                                highlight = function(ctx)
+                                    return require('colorful-menu').blink_components_highlight(ctx)
+                                end,
+                            },
+                        },
                     },
-                    documentation = vim.tbl_deep_extend('force', {},
-                        cmp.config.window.bordered(),
-                        {
-                            border = vim.o.winborder,
-                            winhighlight = 'Normal:NormalFloat,FloatBorder:FloatBorder,CursorLine:Visual,Search:None',
-                            max_height = 15,
-                            max_width = 60,
-                        })
                 },
-                matching = {
-                    disallow_prefix_unmatching = true,
-                    disallow_partial_fuzzy_matching = true,
-                    disallow_fullfuzzy_matching = true,
+                documentation = {
+                    auto_show = true,
+                    window = { max_height = 15, max_width = 60 },
                 },
-                snippet = {
-                    expand = function(args)
-                        luasnip.lsp_expand(args.body)
-                    end,
+            },
+            snippets = { preset = 'luasnip' },
+            sources = {
+                default = { 'snippets', 'lsp', 'path', 'buffer' },
+                providers = {
+                    snippets = { min_keyword_length = 2 },
+                    lsp = { min_keyword_length = 2, max_items = 20 },
+                    buffer = { min_keyword_length = 4 },
                 },
-                mapping = cmp.mapping.preset.insert({
-                    ['<C-n>'] = cmp.mapping.select_next_item(),
-                    ['<C-p>'] = cmp.mapping.select_prev_item(),
-                    ['<C-b>'] = cmp.mapping.scroll_docs(-4),
-                    ['<C-f>'] = cmp.mapping.scroll_docs(4),
-                    ['<C-Space>'] = cmp.mapping.complete(),
-                    ['<C-y>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Replace }),
-                    ['<C-k>'] = cmp.mapping(function()
-                        if luasnip.expand_or_locally_jumpable() then
-                            luasnip.expand_or_jump()
-                        end
-                    end, { 'i', 's' }),
-                    ['<C-j>'] = cmp.mapping(function()
-                        if luasnip.jumpable(-1) then
-                            luasnip.jump(-1)
-                        end
-                    end, { 'i', 's' }),
-                    ['<C-e>'] = cmp.mapping.abort(),
-                    ['<CR>'] = cmp.mapping.confirm({ select = false, behavior = cmp.ConfirmBehavior.Replace }),
-                    ['<Tab>'] = cmp.mapping(function(fallback)
-                        if cmp.visible() then
-                            cmp.select_next_item()
-                        elseif luasnip.expand_or_locally_jumpable() then
-                            luasnip.expand_or_jump()
-                        else
-                            fallback()
-                        end
-                    end, { 'i', 's' }),
-                    ['<S-Tab>'] = cmp.mapping(function(fallback)
-                        if cmp.visible() then
-                            cmp.select_prev_item()
-                        elseif luasnip.jumpable(-1) then
-                            luasnip.jump(-1)
-                        else
-                            fallback()
-                        end
-                    end, { 'i', 's' })
-                }),
-                -- Installed sources
-                sources = cmp.config.sources({
-                    { name = 'luasnip',  keyword_length = 2, },
-                    { name = 'nvim_lsp', keyword_length = 2, max_item_count = 20 },
-                    { name = "path", },
-                }, {
-                    { name = "buffer", keyword_length = 4 },
-                }),
-            })
-
-            -- Set configuration for specific filetype.
-            cmp.setup.filetype('gitcommit', {
-                sources = cmp.config.sources({
-                    { name = 'cmp_git' }, -- You can specify the `cmp_git` source if you were installed it.
-                }, {
-                    { name = 'buffer' },
-                })
-            })
-
-            -- Use cmdline & path source for ':' (if you enabled `native_menu`, this won't work anymore).
-            cmp.setup.cmdline(':', {
-                mapping = cmp.mapping.preset.cmdline(),
-                sources = cmp.config.sources({
-                    { name = 'path' }
-                }, {
-                    { name = 'cmdline' }
-                })
-            })
-        end
+            },
+        },
     },
 }
