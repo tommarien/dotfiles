@@ -26,7 +26,6 @@
   "mason-tool-installer.nvim": { "branch": "main", "commit": "443f1ef8b5e6bf47045cb2217b6f748a223cf7dc" },
   "mason.nvim": { "branch": "main", "commit": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d" },
   "mini.ai": { "branch": "main", "commit": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8" },
-  "mini.comment": { "branch": "main", "commit": "849c243e0fc5265c95e751cf8ece23f20daa4dd5" },
   "mini.files": { "branch": "main", "commit": "bf671396edd8b462c98044376582bb3a2ce79a80" },
   "mini.statusline": { "branch": "main", "commit": "5b71f198cf3a2039d1786362274316841379b665" },
   "nui.nvim": { "branch": "main", "commit": "10fc361835c856ba4233ef5ea135b919bf3dce97" },

@@ -61,24 +61,22 @@ return {
         end
     },
     {
-        'echasnovski/mini.comment',
+        'JoosepAlviste/nvim-ts-context-commentstring',
         event = 'VeryLazy',
-        version = '*',
-        dependencies = {
-            {
-                'JoosepAlviste/nvim-ts-context-commentstring',
-                opts = {
-                    enable_autocmd = false,
-                }
-            }
-        },
         opts = {
-            options = {
-                custom_commentstring = function()
-                    return require('ts_context_commentstring').calculate_commentstring() or vim.bo.commentstring
-                end,
-            },
+            enable_autocmd = false,
         },
+        config = function(_, opts)
+            require('ts_context_commentstring').setup(opts)
+
+            -- native gc reads 'commentstring' through vim.filetype.get_option
+            local get_option = vim.filetype.get_option
+            vim.filetype.get_option = function(filetype, option)
+                return option == 'commentstring'
+                    and require('ts_context_commentstring.internal').calculate_commentstring()
+                    or get_option(filetype, option)
+            end
+        end,
     },
     {
         'kylechui/nvim-surround',
