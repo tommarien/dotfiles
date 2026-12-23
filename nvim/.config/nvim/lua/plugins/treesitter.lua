@@ -2,6 +2,7 @@ local languages = {
     'dockerfile',
     'gitcommit',
     'go',
+    'hcl',
     'latex',
     'lua',
     'make',
