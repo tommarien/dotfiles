@@ -1,16 +1,31 @@
 return {
     {
-        'nvim-mini/mini.statusline',
-        version = '*',
+        'nvim-lualine/lualine.nvim',
         dependencies = { 'nvim-tree/nvim-web-devicons' },
-        opts = {},
-        config = function(_, opts)
-            require('mini.statusline').setup(opts)
-            vim.api.nvim_create_autocmd('FileType', {
-                pattern = { 'AgenticChat', 'AgenticInput', 'AgenticCode', 'AgenticFiles', 'AgenticDiagnostics' },
-                callback = function(args) vim.b[args.buf].ministatusline_disable = true end,
-            })
-        end,
+        event = 'VeryLazy',
+        opts = function()
+            return
+            {
+                options = {
+                    icons_enabled = true,
+                    theme = 'auto'
+                },
+                sections = {
+                    lualine_c = {
+                        {
+                            'filename',
+                            newfile_status = true,
+                            path = 1,
+                        },
+                    },
+                    lualine_x = {
+                        'encoding',
+                        'fileformat',
+                        'filetype',
+                    },
+                },
+            }
+        end
     },
     {
         'folke/todo-comments.nvim',
