@@ -5,8 +5,8 @@ background = #282c33
 # background = #161b22
 # background = #1c212a
 background = #171a24
-background = #22272e
 background = #1c1e21
+background = #1c2128
 foreground = #d1d7e0
 
 # Cursor
@@ -28,7 +28,7 @@ palette = 6=#96d0ff
 palette = 7=#d1d7e0
 
 # Bright colors
-palette = 8=#768390
+palette = 8=#808d9a
 palette = 9=#ff938a
 palette = 10=#8edb8c
 palette = 11=#f2cc60
