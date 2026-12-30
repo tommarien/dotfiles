@@ -11,119 +11,12 @@ local function set_js_test_runner()
         end)
 end
 
-local function rex_session() return vim.env.REX_SESSION or vim.env.REX_BLOCK end
-
-local function rex(args)
-    local res = vim.system(vim.list_extend({ 'rex' }, args), { text = true }):wait()
-    if res.code ~= 0 then
-        vim.notify('rex: ' .. (res.stderr or ''), vim.log.levels.ERROR)
-        return nil
-    end
-    return res.stdout
-end
-
--- hooks: optional shell snippets run at start, on pass and on fail
-local function with_status(cmd, hooks)
-    hooks = hooks or {}
-    return ('%s; %s && { %s; } || { %s; }'):format(hooks.start or ':', cmd, hooks.pass or ':', hooks.fail or ':')
-end
-
-local function rex_tab(cmd)
-    rex({
-        'run', '-s', rex_session(), '-c', vim.fn.getcwd(),
-        '--label', 'Tests', '--keep-open', '--', 'sh', '-c', with_status(cmd),
-    })
-end
-
--- the reusable test float (floating) or split (tiled) of this tab: a block labelled "Tests…".
--- Found again after nvim restarts; floats belong to a window, so only nvim's own window is searched.
-local function find_pane(floating)
-    local out = rex({ 'session', 'inspect', rex_session(), '--json' })
-    if not out then return end
-    for _, window in ipairs(vim.json.decode(out).windows) do
-        local mine = false
-        for _, layer in ipairs(window.layers) do
-            for _, block in ipairs(layer.blocks or {}) do
-                mine = mine or block.block_id == vim.env.REX_BLOCK
-            end
-        end
-        for _, layer in ipairs(mine and window.layers or {}) do
-            if (layer.kind ~= 'tiled') == floating then
-                for _, block in ipairs(layer.blocks or {}) do
-                    if vim.startswith(block.label or '', 'Tests') then
-                        return { block_id = block.block_id, layer_id = layer.layer_id }
-                    end
-                end
-            end
-        end
-    end
-end
-
-local function send(block_id, cmd, hooks)
-    rex({ 'send', '-s', rex_session(), '-b', block_id, ('clear; cd %s && %s\n'):format(
-        vim.fn.shellescape(vim.fn.getcwd()), with_status(cmd, hooks)) })
-end
-
-local function rex_float(cmd)
-    local session = rex_session()
-    local float = find_pane(true)
-    local reuse = float ~= nil
-    if not reuse then
-        local out = rex({
-            'split', '-s', session, '-b', vim.env.REX_BLOCK, '--split=below',
-            '-c', vim.fn.getcwd(), '--label', 'Tests', '--focus=false', '--json',
-        })
-        if not out then return end
-        local block_id = vim.json.decode(out).block_ids[1]
-        local res = rex({
-            'api', 'call', '-s', session, 'session.float_block',
-            vim.json.encode({ block_id = block_id, bounds = { 0.1, 0.1, 0.8, 0.8 } }),
-        })
-        if not res then return end
-        float = { block_id = block_id, layer_id = vim.json.decode(res).layer_id }
-        rex({
-            'api', 'call', '-s', session, 'session.set_layer_state',
-            vim.json.encode({ layer_id = float.layer_id, state = 'normal', focus = true }),
-        })
-    end
-    if reuse then
-        rex({ 'send', '-s', session, '-b', float.block_id, '\003' }) -- stop a previous run
-    end
-    -- the float title shows the outcome; a failure also brings the float back if it was minimized
-    local function shell_api(method, args)
-        return ('rex api call -s %s %s %s >/dev/null'):format(session, method, vim.fn.shellescape(vim.json.encode(args)))
-    end
-    local function label(text)
-        return shell_api('session.set_block_label', { block_id = float.block_id, label = text })
-    end
-    send(float.block_id, cmd, {
-        start = label('Tests …'),
-        pass = label('Tests ✓'),
-        fail = label('Tests ✗') .. '; ' .. shell_api('session.set_layer_state',
-            { layer_id = float.layer_id, state = 'normal', focus = true }),
-    })
-end
-
-local function rex_split(cmd)
-    local session = rex_session()
-    local split = find_pane(false)
-    local reuse = split ~= nil
-    if not reuse then
-        local out = rex({
-            'split', '-s', session, '-b', vim.env.REX_BLOCK, '--split=below', '--ratio', '20',
-            '-c', vim.fn.getcwd(), '--label', 'Tests', '--focus=false', '--json',
-        })
-        if not out then return end
-        split = { block_id = vim.json.decode(out).block_ids[1] }
-    else
-        rex({ 'send', '-s', session, '-b', split.block_id, '\003' }) -- stop a previous run
-    end
-    send(split.block_id, cmd)
-end
-
 return {
     {
         'vim-test/vim-test',
+        dependencies = {
+            "willian/vim-test-rex",
+        },
         event = 'VeryLazy',
         keys = {
             { '<leader>tt', vim.cmd.TestNearest, desc = 'Run Nearest Test' },
@@ -133,8 +26,7 @@ return {
             { '<leader>tj', set_js_test_runner,  desc = 'Set JS Test Runner' }
         },
         config = function()
-            vim.g['test#custom_strategies'] = { rex_tab = rex_tab, rex_float = rex_float, rex_split = rex_split }
-            vim.g['test#strategy'] = 'rex_split' -- or 'rex_float', 'rex_tab'
+            vim.g['test#strategy'] = 'rex'
         end
     }
 }
