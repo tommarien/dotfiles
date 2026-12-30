@@ -61,6 +61,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
       }
     ],
     "Notification": [
@@ -92,6 +101,15 @@
             "command": "$HOME/dotfiles/claude/.claude/hooks/format.sh"
           }
         ]
+      },
+      {
+        "matcher": "^(Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
       }
     ],
     "Stop": [
@@ -100,6 +118,46 @@
           {
             "type": "command",
             "command": "$HOME/dotfiles/claude/.claude/hooks/bell.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^(Bash|PowerShell)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
           }
         ]
       }

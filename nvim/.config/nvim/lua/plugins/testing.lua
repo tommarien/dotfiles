@@ -11,6 +11,8 @@ local function set_js_test_runner()
         end)
 end
 
+local function rex_session() return vim.env.REX_SESSION or vim.env.REX_BLOCK end
+
 local function rex(args)
     local res = vim.system(vim.list_extend({ 'rex' }, args), { text = true }):wait()
     if res.code ~= 0 then
@@ -28,7 +30,7 @@ end
 
 local function rex_tab(cmd)
     rex({
-        'run', '-s', vim.env.REX_SESSION, '-c', vim.fn.getcwd(),
+        'run', '-s', rex_session(), '-c', vim.fn.getcwd(),
         '--label', 'Tests', '--keep-open', '--', 'sh', '-c', with_status(cmd),
     })
 end
@@ -36,7 +38,7 @@ end
 -- the reusable test float (floating) or split (tiled) of this tab: a block labelled "Tests…".
 -- Found again after nvim restarts; floats belong to a window, so only nvim's own window is searched.
 local function find_pane(floating)
-    local out = rex({ 'session', 'inspect', vim.env.REX_SESSION, '--json' })
+    local out = rex({ 'session', 'inspect', rex_session(), '--json' })
     if not out then return end
     for _, window in ipairs(vim.json.decode(out).windows) do
         local mine = false
@@ -58,12 +60,12 @@ local function find_pane(floating)
 end
 
 local function send(block_id, cmd, hooks)
-    rex({ 'send', '-s', vim.env.REX_SESSION, '-b', block_id, ('clear; cd %s && %s\n'):format(
+    rex({ 'send', '-s', rex_session(), '-b', block_id, ('clear; cd %s && %s\n'):format(
         vim.fn.shellescape(vim.fn.getcwd()), with_status(cmd, hooks)) })
 end
 
 local function rex_float(cmd)
-    local session = vim.env.REX_SESSION
+    local session = rex_session()
     local float = find_pane(true)
     local reuse = float ~= nil
     if not reuse then
@@ -103,7 +105,7 @@ local function rex_float(cmd)
 end
 
 local function rex_split(cmd)
-    local session = vim.env.REX_SESSION
+    local session = rex_session()
     local split = find_pane(false)
     local reuse = split ~= nil
     if not reuse then

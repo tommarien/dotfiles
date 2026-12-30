@@ -1,20 +1,23 @@
 return {
     {
-        'tommarien/github-plus.nvim',
-        -- dir = '~/Projects/tommarien/github-plus.nvim/main',
+        'folke/tokyonight.nvim',
         lazy = false,
         priority = 1000,
-        version = false,
-        --- @type GithubPlus.Overrides
         opts = {
+            style = 'night',
+            transparent = true,
+            on_colors = function(colors)
+                colors.comment = require('tokyonight.util').lighten(colors.comment, 0.6)
+            end,
             styles = {
                 comments = { italic = true },
+                sidebars = 'transparent',
+                floats = 'transparent',
             },
-            transparent = { dark = true },
         },
         config = function(_, opts)
-            require('github_plus').setup(opts)
-            vim.cmd('colorscheme github_plus')
+            require('tokyonight').setup(opts)
+            vim.cmd('colorscheme tokyonight-night')
         end
     },
 }

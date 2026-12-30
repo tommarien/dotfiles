@@ -74,6 +74,7 @@ source $HOME/.zsh/aliases
 function zvm_after_init() {
     # Fzf
     source <(fzf --zsh)
+    eval "$(atuin init zsh)"
 }
 
 # psql

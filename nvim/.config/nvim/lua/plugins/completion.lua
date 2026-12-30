@@ -76,8 +76,7 @@ return {
             sources = {
                 default = { 'snippets', 'lsp', 'path', 'buffer' },
                 providers = {
-                    snippets = { min_keyword_length = 2 },
-                    lsp = { min_keyword_length = 2, max_items = 20 },
+                    lsp = { max_items = 20 },
                     buffer = { min_keyword_length = 4 },
                 },
             },
