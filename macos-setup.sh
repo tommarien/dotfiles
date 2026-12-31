@@ -56,7 +56,6 @@ PACKAGES=(
     stow
     thefuck
     tlrc
-    tmux
     tree-sitter
     tree-sitter-cli
     wget
@@ -75,8 +74,6 @@ CASKS=(
    font-jetbrains-mono-nerd-font
    font-maple-mono-nf
    fork
-   ghostty
-   kitty
    rex-app
    textmate
 )
