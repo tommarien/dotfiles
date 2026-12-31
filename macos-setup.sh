@@ -77,6 +77,7 @@ CASKS=(
    fork
    ghostty
    kitty
+   rex-app
    textmate
 )
 echo "Installing cask apps..."

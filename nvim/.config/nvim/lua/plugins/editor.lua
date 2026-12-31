@@ -83,14 +83,14 @@ return {
             }
         end
     },
-    {
-        'jinh0/eyeliner.nvim',
-        event = 'VeryLazy',
-        opts = {
-            highlight_on_key = true,
-            dim = true,
-        }
-    },
+    -- {
+    --     'jinh0/eyeliner.nvim',
+    --     event = 'VeryLazy',
+    --     opts = {
+    --         highlight_on_key = true,
+    --         dim = true,
+    --     }
+    -- },
     {
         'stevearc/conform.nvim',
         event = 'VeryLazy',
@@ -329,14 +329,53 @@ return {
         },
     },
     {
-        'https://codeberg.org/yorickpeterse/nvim-jump',
-        opts = {},
-        lazy = false,
-        keys = {
-            { '<leader>s', mode = { 'n', 'x', 'o' }, function() require('jump').start() end, desc = 'Jump' },
+        'smoka7/hop.nvim',
+        opts = {
+            keys = 'etovxqpdygfblzhckisuran',
         },
-        config = function()
-            require('jump').setup()
-        end
+        keys = {
+            { '<leader>s', mode = { 'n', 'x', 'o' }, function() require('hop').hint_char1() end, desc = 'Jump' },
+            {
+                'f',
+                function() require('hop').hint_char1({ direction = require('hop.hint').HintDirection.AFTER_CURSOR, current_line_only = true }) end,
+                mode = '',
+                desc = 'Hop forward',
+            },
+            {
+                'F',
+                function()
+                    require('hop').hint_char1({
+                        direction = require('hop.hint').HintDirection.BEFORE_CURSOR,
+                        current_line_only = true,
+                    })
+                end,
+                mode = '',
+                desc = 'Hop backward',
+            },
+            {
+                't',
+                function()
+                    require('hop').hint_char1({
+                        direction = require('hop.hint').HintDirection.AFTER_CURSOR,
+                        current_line_only = true,
+                        hint_offset = -1,
+                    })
+                end,
+                mode = '',
+                desc = 'Hop till forward',
+            },
+            {
+                'T',
+                function()
+                    require('hop').hint_char1({
+                        direction = require('hop.hint').HintDirection.BEFORE_CURSOR,
+                        current_line_only = true,
+                        hint_offset = 1,
+                    })
+                end,
+                mode = '',
+                desc = 'Hop till backward',
+            },
+        },
     }
 }
