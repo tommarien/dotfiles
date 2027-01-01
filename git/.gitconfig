@@ -14,7 +14,6 @@
 [delta]
         navigate = true      # n / N jump between files and hunks
         line-numbers = true
-        side-by-side = true
         hyperlinks = true
         syntax-theme = tokyonight_night
         minus-style                   = syntax "#4a272f"
@@ -29,7 +28,6 @@
         line-numbers-plus-style       = "#449dab"
         line-numbers-zero-style       = "#3b4261"
         file-style = bold yellow ul
-        hunk-header-style = file line-number syntax
 [pull]
 	ff = only
 [trim]
