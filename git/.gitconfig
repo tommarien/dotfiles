@@ -14,6 +14,22 @@
 [delta]
         navigate = true      # n / N jump between files and hunks
         line-numbers = true
+        side-by-side = true
+        hyperlinks = true
+        syntax-theme = tokyonight_night
+        minus-style                   = syntax "#4a272f"
+        minus-non-emph-style          = syntax "#4a272f"
+        minus-emph-style              = syntax "#713137"
+        minus-empty-line-marker-style = syntax "#4a272f"
+        line-numbers-minus-style      = "#914c54"
+        plus-style                    = syntax "#243e4a"
+        plus-non-emph-style           = syntax "#243e4a"
+        plus-emph-style               = syntax "#2c5a66"
+        plus-empty-line-marker-style  = syntax "#243e4a"
+        line-numbers-plus-style       = "#449dab"
+        line-numbers-zero-style       = "#3b4261"
+        file-style = bold yellow ul
+        hunk-header-style = file line-number syntax
 [pull]
 	ff = only
 [trim]
@@ -31,6 +47,7 @@
 	trustExitCode = false
 [merge]
 	tool = p4mergetool
+	conflictstyle = zdiff3    # delta highlights conflict markers
 [mergetool "p4mergetool"]
 	cmd = /Applications/p4merge.app/Contents/Resources/launchp4merge "$BASE" "$LOCAL" "$REMOTE" "$MERGED"
 	keepBackup = false
